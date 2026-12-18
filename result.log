@@ -1,0 +1,102 @@
+npm run test:required
+
+Hello, World!
+✔ task-00 helloWorld (0.5087ms)
+✔ task-01 getString (0.0956ms)
+▶ task-02 getLength, getFirst, getLast, pushElement, popElement
+  ✔ getLength (0.0485ms)
+  ✔ getFirst (0.0811ms)
+  ✔ getLast (0.0436ms)
+  ✔ pushElement (0.3369ms)
+  ✔ popElement (0.0518ms)
+✔ task-02 getLength, getFirst, getLast, pushElement, popElement (1.418ms)
+✔ task-03 getAnimalDescription (0.0936ms)
+▶ task-04 getObjKeys, getObjValues
+  ✔ getObjKeys (0.0681ms)
+  ✔ getObjValues (0.0344ms)
+✔ task-04 getObjKeys, getObjValues (0.2474ms)
+✔ task-05 patchObj (0.0945ms)
+▶ task-06 deleteItem
+  ✔ delete non existing item (0.0367ms)
+  ✔ delete existing item (0.0378ms)
+✔ task-06 deleteItem (0.1702ms)
+✔ task-07 multiplyByTwo (0.0358ms)
+✔ task-08 getAssessments (0.0596ms)
+▶ task-09 hasBoolean, isStringArray
+  ✔ hasBoolean (0.0288ms)
+  ✔ isStringArray (0.0231ms)
+✔ task-09 hasBoolean, isStringArray (0.1269ms)
+✔ task-10 return2007 (0.1208ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 57.9284
+
+
+npm run test:optional
+
+✔ task-optional-00 factorial (0.4803ms)
+✔ task-optional-01 fibonacci (0.1075ms)
+✔ task-optional-02 isFalsy (1.9341ms)
+✔ task-optional-03 palindrome (0.0849ms)
+✔ task-optional-04 keepRepeated (0.1087ms)
+✔ task-optional-05 uniqueChars (0.0589ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5
+
+
+npm test
+
+✔ example insertionSort (0.7118ms)
+✔ example insertionSort does not mutate the source array (0.0876ms)
+✔ task-optional-00 factorial (0.4225ms)
+✔ task-optional-01 fibonacci (0.1002ms)
+✔ task-optional-02 isFalsy (0.4984ms)
+✔ task-optional-03 palindrome (0.0666ms)
+✔ task-optional-04 keepRepeated (0.0987ms)
+✔ task-optional-05 uniqueChars (0.0645ms)
+Hello, World!
+✔ task-00 helloWorld (0.6072ms)
+✔ task-01 getString (0.1267ms)
+▶ task-02 getLength, getFirst, getLast, pushElement, popElement
+  ✔ getLength (0.067ms)
+  ✔ getFirst (0.0938ms)
+  ✔ getLast (0.0484ms)
+  ✔ pushElement (0.3472ms)
+  ✔ popElement (0.0511ms)
+✔ task-02 getLength, getFirst, getLast, pushElement, popElement (1.6103ms)
+✔ task-03 getAnimalDescription (0.1208ms)
+▶ task-04 getObjKeys, getObjValues
+  ✔ getObjKeys (0.0689ms)
+  ✔ getObjValues (0.0402ms)
+✔ task-04 getObjKeys, getObjValues (0.2618ms)
+✔ task-05 patchObj (0.1219ms)
+▶ task-06 deleteItem
+  ✔ delete non existing item (0.0528ms)
+  ✔ delete existing item (0.0415ms)
+✔ task-06 deleteItem (0.1907ms)
+✔ task-07 multiplyByTwo (0.0399ms)
+✔ task-08 getAssessments (0.0737ms)
+▶ task-09 hasBoolean, isStringArray
+  ✔ hasBoolean (0.0291ms)
+  ✔ isStringArray (0.026ms)
+✔ task-09 hasBoolean, isStringArray (0.1291ms)
+✔ task-10 return2007 (0.0714ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 78.282

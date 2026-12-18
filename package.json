@@ -1,9 +1,9 @@
 {
-  "name": "skfu-mcr-task",
+  "name": "js-01-javascript-practice",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Учебный репозиторий с заданиями по JS",
+  "description": "Решение обязательных и дополнительных задач JS-01",
   "scripts": {
     "test": "node --test",
     "test:required": "node --test ./__test__/required.test.js",

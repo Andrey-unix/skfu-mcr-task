@@ -1,156 +1,91 @@
-
 /*
-    task-00
-    Создайте функцию, которая возвращает строку "Hello, World!"
-    - Создайте константу или переменную со значением "Hello, World!"
-    - Выведите в консоль строку "Hello, World!"
-    - Верните строку "Hello, World!"
-*/
+ * JS-01: обязательные задания.
+ * Реализации по формулировкам TASK.md.
+ */
 
+// task-00 — вывести и вернуть приветствие.
 export const helloWorld = () => {
+    const message = 'Hello, World!';
+    console.log(message);
+    return message;
+};
 
-}
-
-/*
-    task-01
-    Создайте функцию, которая принимает и возвращает эту же строку
-*/
-
+// task-01 — вернуть строку без преобразования других типов.
 export const getString = (str) => {
+    return typeof str === 'string' ? str : undefined;
+};
 
-}
+// task-02 — базовые операции с массивами.
+export const getLength = (arr) => arr.length;
 
-/*
-    task-02 напишите несколько функций для работы с массивами
-    1. getLength(arr)    возвращает длину 
-    2. getFirst(arr)     возвращает первый элемент
-    3. getLast(arr)      возвращает последний элемент
-    4. pushElement(arr, elem)  добавляет элемент в конец массива и возвращает массив
-    5. popElement(arr)   удаляет последний элемент и возвращает удаленный элемент
-*/
+export const getFirst = (arr) => arr[0];
 
-export const getLength = (arr) => {
-
-}
-
-export const getFirst = (arr) => {
-
-}
-
-export const getLast = (arr) => {
-
-}
+export const getLast = (arr) => arr[arr.length - 1];
 
 export const pushElement = (arr, elem) => {
+    arr.push(elem);
+    return arr;
+};
 
-}
+export const popElement = (arr) => arr.pop();
 
-export const popElement = (arr) => {
+// task-03 — сформировать описание, используя деструктуризацию и интерполяцию.
+export const getAnimalDescription = ({ animal, legs, color }) => {
+    return `The ${color} ${animal} has ${legs} legs`;
+};
 
-}
+// task-04 — получить ключи и значения объекта.
+export const getObjKeys = (obj) => Object.keys(obj);
 
-/*
-    task-03 напишите функцию, которая принимает объект и склеивает из значений его свойст строку
-    Используйте интерполяицию: https://code-basics.com/ru/languages/javascript/lessons/interpolation
-    Используйте деструктуризацию: https://javascript.info/destructuring-assignment#object-destructuring
+export const getObjValues = (obj) => Object.values(obj);
 
-    Свойства объекта: 
-    {
-        animal: string,
-        legs: number,
-        color: string,
-    }
+// task-05 — создать новый объект, объединив исходные свойства и обновления.
+export const patchObj = (obj, updates) => ({ ...obj, ...updates });
 
-    пример ответа: "The white cat has 4 legs"
-*/
+// task-06 — вернуть новый массив без указанного элемента.
+// Исходный массив остаётся неизменным; удаляются все совпадающие элементы.
+export const deleteItem = (arr, item) => arr.filter((element) => element !== item);
 
-export const getAnimalDescription = (obj) => {
+// task-07 — вернуть новый массив с удвоенными числами.
+export const multiplyByTwo = (arr) => arr.map((number) => number * 2);
 
-}
-
-/*
-    task-04 Напишите две функции, которые принимают объект и возвращают ключи и значения объекта в виде массива 
-*/
-
-export const getObjKeys = (obj) => {
-
-}
-
-export const getObjValues = (obj) => {
-
-}
-
-/*
-    task-05 Напишите две функцию, которая добавляет новое свойство в объект или меняет существующее
-    Функция принимает два объекта: объект который нужно обновить и объект со свойствами которые нужно добавить
-    Возвращает новый объект
-    Попробуйте spread оператор: https://developer.mozilla.org/ru/docs/Web/JavaScript/Reference/Operators/Spread_syntax
-*/
-
-export const patchObj = (obj, updates) => {
-
-}
-
-/*
-    task-06 Напишите функцию, которая принимает массив и элемент, который нужно удалить
-    Функция возвращает новый массив и не мутирует исходный
-    Если элемента нет в массиве просто возвращаем новую копию массива
-*/
-
-export const deleteItem = (arr, item) => {
-
-}
-
-/*
-    task-07 Напишите функцию которая принимает массив чисел и возвращает новый массив где все числа умножены на 2
-*/
-
-export const multiplyByTwo = (arr) => {
-
-}
-
-/*
-    task-08 Напишите функцию которая принимает массив c количеством выполненных заданий и возвращает объект с оценками за задание
-    Если студент выполнил все 10 заданий оценка будет 5
-    Если 8-9 - 4
-    Если 5-7 - 3
-    Если 0-4 - 2
-
-    Входной массив: [10, 5, 9, 3, 7, 7, 4, 8, 0, 5]
-    Вывод функции: {5: 1, 4: 2, 3: 4, 2: 3}
-*/
-
+// task-08 — сгруппировать количество выполненных заданий по оценкам.
 export const getAssessments = (arr) => {
+    return arr.reduce((assessments, completedTasks) => {
+        let grade;
 
-}
+        if (completedTasks === 10) {
+            grade = 5;
+        } else if (completedTasks >= 8) {
+            grade = 4;
+        } else if (completedTasks >= 5) {
+            grade = 3;
+        } else {
+            grade = 2;
+        }
 
-/*
-    task-09 Напишите две функции которые принимают массив и возвращают значение типа boolean
-    hasBoolean - true если в массиве хотя бы один элемент является boolean
-    isStringArray - true если все элементы массива являются строками
-    Для пустого массива isStringArray возвращает false
-*/
+        assessments[grade] = (assessments[grade] ?? 0) + 1;
+        return assessments;
+    }, {});
+};
 
-export const hasBoolean = (arr) => {
-
-}
+// task-09 — проверить наличие boolean и непустой массив строк.
+export const hasBoolean = (arr) => arr.some((item) => typeof item === 'boolean');
 
 export const isStringArray = (arr) => {
+    return arr.length > 0 && arr.every((item) => typeof item === 'string');
+};
 
-}
-
-/*
-    task-10 Напишите функцию, которая принимает строку и возвращает измененную строку в эмо стиле
-       "Всех Люблю!" -> "ФсЕх лЮбЛю!:*"
-       Буква В заменяется на Ф
-       Каждый четный символ - заглавныя буква
-       В конце добавляется эмодзи поцелуйчика :*
-       Используйте методы массива reduce, split, join
-*/
-
+// task-10 — эмо-стиль: заменить В/в на Ф/ф, чётные позиции сделать заглавными.
 export const return2007 = (str) => {
+    const transformed = str
+        .split('')
+        .reduce((characters, character, index) => {
+            const replaced = character === 'В' ? 'Ф' : character === 'в' ? 'ф' : character;
+            characters.push(index % 2 === 0 ? replaced.toUpperCase() : replaced.toLowerCase());
+            return characters;
+        }, [])
+        .join('');
 
-}
-
-
-
+    return `${transformed}:*`;
+};
