@@ -1,0 +1,92 @@
+C:\Users\user\Documents\Учёба\РМП\Lab4\taskTS-02>npm install
+
+up to date, audited 3 packages in 988ms
+
+found 0 vulnerabilities
+
+C:\Users\user\Documents\Учёба\РМП\Lab4\taskTS-02>npm run typecheck
+
+> kgu-fcr-task-ts@1.0.0 typecheck
+> tsc --noEmit
+
+
+C:\Users\user\Documents\Учёба\РМП\Lab4\taskTS-02>node tasks\exercise-1.ts
+Users:
+ - Max Mustermann, 25
+ - Kate Müller, 23
+
+C:\Users\user\Documents\Учёба\РМП\Lab4\taskTS-02>node tasks\exercise-2.ts
+ - Max Mustermann, 25
+ - Jane Doe, 32
+ - Kate Müller, 23
+ - Bruce Willis, 64
+
+C:\Users\user\Documents\Учёба\РМП\Lab4\taskTS-02>node tasks\exercise-3.ts
+ - Max Mustermann, 25, Chimney sweep
+ - Jane Doe, 32, Administrator
+ - Kate Müller, 23, Astronaut
+ - Bruce Willis, 64, World saver
+
+C:\Users\user\Documents\Учёба\РМП\Lab4\taskTS-02>node tasks\exercise-4.ts
+Admins:
+ - Jane Doe, 32, Administrator
+ - Bruce Willis, 64, World saver
+
+Users:
+ - Max Mustermann, 25, Chimney sweep
+ - Kate Müller, 23, Astronaut
+
+C:\Users\user\Documents\Учёба\РМП\Lab4\taskTS-02>node tasks\exercise-5.ts
+Users of age 23:
+ - Kate Müller, 23, Astronaut
+ - Wilson, 23, Ball
+
+C:\Users\user\Documents\Учёба\РМП\Lab4\taskTS-02>node tasks\exercise-6.ts
+test1:
+ - #2 User: Superman, 28, Ordinary person
+ - #1 Admin: Will Bruces, 30, Overseer
+test2:
+ - #2 Admin: Steve, 40, Steve
+ - #1 User: Moses, 70, Desert guide
+test3:
+ - #2 User: Superman, 28, Ordinary person
+ - #1 User: Moses, 70, Desert guide
+test4:
+ - #1 Admin: Will Bruces, 30, Overseer
+ - #2 Admin: Steve, 40, Steve
+test5:
+ - String: Hello World
+ - Numeric: 123
+
+C:\Users\user\Documents\Учёба\РМП\Lab4\taskTS-02>node tasks\exercise-7.ts
+Admins:
+Jane Doe, 32, Administrator
+Bruce Willis, 64, World saver
+
+Users:
+Max Mustermann, 25, Chimney sweep
+Kate Müller, 23, Astronaut
+
+Power users:
+Nikki Stone, 45, Moderator, Cat groomer
+
+C:\Users\user\Documents\Учёба\РМП\Lab4\taskTS-02>node tasks\exercise-8.ts
+Admins:
+ - Jane Doe, 32, Administrator
+ - Bruce Willis, 64, World saver
+
+Users:
+ - Max Mustermann, 25, Chimney sweep
+ - Kate Müller, 23, Astronaut
+
+Server time:
+   17.12.2026, 20:18:33
+
+Coffee machine queue length:
+
+Error: "Numeric value has exceeded Number.MAX_SAFE_INTEGER.", but it's fine, sometimes errors are inevitable.
+
+C:\Users\user\Documents\Учёба\РМП\Lab4\taskTS-02>node tasks\exercise-9.ts
+Max Mustermann
+Max
+1989-12-31T21:00:00.000Z
