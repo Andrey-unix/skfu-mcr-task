@@ -3,10 +3,14 @@ import { StyleSheet } from 'react-native';
 
 type Props = {
   imgSource: ImageSource;
+  selectedImage?: string;
 };
 
-export default function ImageViewer({ imgSource }: Props) {
-  return <Image source={imgSource} contentFit="cover" style={styles.image} />;
+/** Shows either the bundled placeholder image or a photo selected by the user. */
+export default function ImageViewer({ imgSource, selectedImage }: Props) {
+  const imageSource: ImageSource = selectedImage ? { uri: selectedImage } : imgSource;
+
+  return <Image source={imageSource} contentFit="cover" style={styles.image} />;
 }
 
 const styles = StyleSheet.create({
