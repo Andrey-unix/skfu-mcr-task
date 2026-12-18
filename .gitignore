@@ -1,5 +1,8 @@
-.kilo
-opencode*
-node_modules
-dist
-.expo
+node_modules/
+.expo/
+dist/
+web-build/
+coverage/
+*.log
+.DS_Store
+Thumbs.db
