@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183c32">
+  <meta name="description" content="Тихий маршрут — клуб небольших городских открытий, прогулок и внимательных наблюдений.">
+  <title>Тихий маршрут — клуб городских открытий</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="Тихий маршрут — главная">
+        <img class="brand__logo" src="assets/logo.svg" alt="">
+        <span class="brand__name">тихий<span>маршрут</span></span>
+      </a>
+      <a class="header-join" href="form.html">Вступить <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <nav class="main-nav" aria-label="Основная навигация">
+      <a class="main-nav__link is-active" href="index.html" aria-current="page">Главная</a>
+      <a class="main-nav__link" href="profile.html">Профиль</a>
+      <a class="main-nav__link" href="form.html">Анкета</a>
+    </nav>
+
+    <main>
+      <section class="hero">
+        <div class="hero__copy">
+          <p class="eyebrow"><span class="eyebrow__dot"></span> КЛУБ ГОРОДСКИХ ОТКРЫТИЙ</p>
+          <h1>Город ближе,<br>когда идёшь <em>медленнее.</em></h1>
+          <p class="hero__lead">Находим тихие дворы, зелёные тропы и маленькие истории рядом с домом. Без гонки за километрами — с интересом к тому, что вокруг.</p>
+          <a class="button button--primary" href="form.html">Стать частью клуба <span aria-hidden="true">↗</span></a>
+          <div class="hero__note"><span class="note-mark">✳</span> Один маршрут. Много способов увидеть.</div>
+        </div>
+        <div class="hero-art" role="img" aria-label="Иллюстрация тихой городской улицы с деревьями и извилистой дорожкой">
+          <img src="assets/hero.svg" alt="">
+          <div class="hero-art__label"><span>01 / 04</span><strong>Замечай<br>неочевидное</strong></div>
+        </div>
+      </section>
+
+      <section class="intro-section">
+        <div class="section-heading">
+          <p class="eyebrow">НАША ИДЕЯ</p>
+          <h2>Не нужно уезжать,<br>чтобы <em>открывать.</em></h2>
+        </div>
+        <p class="intro-text">«Тихий маршрут» — сообщество людей, которым нравится исследовать знакомые улицы заново. Мы собираем небольшие прогулки, делимся находками и учимся замечать детали: необычные фасады, старые деревья, уютные скверы.</p>
+      </section>
+
+      <section class="values-section" aria-labelledby="values-title">
+        <div class="section-title-row">
+          <div>
+            <p class="eyebrow">КАК ЭТО РАБОТАЕТ</p>
+            <h2 id="values-title">Три простых шага</h2>
+          </div>
+          <span class="section-count">01—03</span>
+        </div>
+        <div class="steps-list">
+          <article class="step-card">
+            <span class="step-card__number">01</span>
+            <div class="step-card__icon" aria-hidden="true">⌁</div>
+            <div><h3>Расскажи о себе</h3><p>Заполни короткую анкету и выбери, что тебе интересно.</p></div>
+            <span class="step-card__arrow" aria-hidden="true">↗</span>
+          </article>
+          <article class="step-card">
+            <span class="step-card__number">02</span>
+            <div class="step-card__icon" aria-hidden="true">◌</div>
+            <div><h3>Выбери темп</h3><p>Прогулка может быть неспешной, познавательной или спонтанной.</p></div>
+            <span class="step-card__arrow" aria-hidden="true">↗</span>
+          </article>
+          <article class="step-card">
+            <span class="step-card__number">03</span>
+            <div class="step-card__icon" aria-hidden="true">✳</div>
+            <div><h3>Открывай новое</h3><p>Знакомься с участниками и делись своими любимыми местами.</p></div>
+            <span class="step-card__arrow" aria-hidden="true">↗</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="quote-band">
+        <span class="quote-band__symbol" aria-hidden="true">“</span>
+        <p>Самое интересное часто находится<br>на соседней улице.</p>
+        <span class="quote-band__caption">МАНИФЕСТ КЛУБА · С 2024</span>
+      </section>
+
+      <section class="final-cta">
+        <div><p class="eyebrow">ТВОЯ ИСТОРИЯ НАЧИНАЕТСЯ ЗДЕСЬ</p><h2>Пойдём<br><em>своим путём?</em></h2></div>
+        <a class="round-link" href="form.html" aria-label="Перейти к анкете">↗</a>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-top">
+        <a class="brand brand--footer" href="index.html">
+          <img class="brand__logo" src="assets/logo-light.svg" alt="">
+          <span class="brand__name">тихий<span>маршрут</span></span>
+        </a>
+        <p class="footer-motto">Гуляй внимательно.<br>Живи любопытно.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Навигация в подвале">
+        <a href="index.html">Главная</a>
+        <a href="profile.html">Профиль</a>
+        <a href="form.html">Анкета</a>
+      </nav>
+      <div class="footer-bottom">
+        <span>© 2026 Тихий маршрут</span>
+        <a href="mailto:hello@quiet-route.example">hello@quiet-route.example</a>
+        <a href="form.html">Присоединиться ↗</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183c32">
+  <meta name="description" content="Анкета участника клуба городских прогулок «Тихий маршрут».">
+  <title>Анкета участника — Тихий маршрут</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="Тихий маршрут — главная">
+        <img class="brand__logo" src="assets/logo.svg" alt="">
+        <span class="brand__name">тихий<span>маршрут</span></span>
+      </a>
+      <a class="header-join" href="profile.html">Мой профиль <span aria-hidden="true">↗</span></a>
+    </header>
+    <nav class="main-nav" aria-label="Основная навигация">
+      <a class="main-nav__link" href="index.html">Главная</a>
+      <a class="main-nav__link" href="profile.html">Профиль</a>
+      <a class="main-nav__link is-active" href="form.html" aria-current="page">Анкета</a>
+    </nav>
+
+    <main>
+      <section class="page-intro page-intro--form">
+        <p class="eyebrow"><span class="eyebrow__dot"></span> НОВЫЙ УЧАСТНИК</p>
+        <h1>Давай<br><em>знакомиться.</em></h1>
+        <p>Расскажи немного о себе — это поможет подобрать прогулки и людей с похожими интересами.</p>
+        <div class="form-progress"><span>АНКЕТА УЧАСТНИКА</span><span>2–3 МИНУТЫ</span></div>
+      </section>
+
+      <form class="form-card" id="join-form">
+        <div class="form-section-heading"><span>01</span><div><h2>Немного о тебе</h2><p>Как к тебе обращаться и где тебя найти.</p></div></div>
+
+        <div class="field-grid">
+          <div class="field field--wide">
+            <label for="fullName">Имя и фамилия <span class="required-mark">*</span></label>
+            <input id="fullName" name="fullName" type="text" placeholder="Например, Анна Смирнова" autocomplete="name" minlength="2" maxlength="60" required>
+          </div>
+          <div class="field field--wide">
+            <label for="nickname">Твой позывной <span class="required-mark">*</span></label>
+            <input id="nickname" name="nickname" type="text" placeholder="Как тебя называют друзья?" maxlength="24" required>
+            <small>Можно использовать имя, ник или короткое прозвище.</small>
+          </div>
+          <div class="field field--wide">
+            <label for="email">Электронная почта <span class="required-mark">*</span></label>
+            <input id="email" name="email" type="email" placeholder="name@example.com" autocomplete="email" required>
+          </div>
+          <div class="field field--wide">
+            <label for="password">Пароль <span class="required-mark">*</span></label>
+            <input id="password" name="password" type="password" placeholder="Не менее 8 символов" minlength="8" autocomplete="new-password" required>
+            <small>В учебной версии пароль не отправляется на сервер и не сохраняется в браузере.</small>
+          </div>
+          <div class="field">
+            <label for="age">Возраст <span class="required-mark">*</span></label>
+            <input id="age" name="age" type="number" placeholder="25" min="16" max="110" required>
+          </div>
+          <div class="field">
+            <label for="birthdate">Дата рождения <span class="required-mark">*</span></label>
+            <input id="birthdate" name="birthdate" type="date" required>
+          </div>
+          <div class="field field--wide">
+            <label for="district">Где тебе интереснее гулять?</label>
+            <select id="district" name="district">
+              <option value="" selected disabled>Выбери любимую атмосферу</option>
+              <option value="Старые улочки">Старые улочки и архитектура</option>
+              <option value="Парки и набережные">Парки и набережные</option>
+              <option value="Тихие дворы">Тихие дворы и переулки</option>
+              <option value="Новые районы">Новые районы и современный город</option>
+              <option value="Везде понемногу">Везде понемногу</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-divider"></div>
+        <div class="form-section-heading"><span>02</span><div><h2>Твой формат</h2><p>У всех свой ритм — выбери тот, что ближе.</p></div></div>
+
+        <fieldset class="choice-fieldset">
+          <legend>Какой темп прогулки тебе нравится? <span class="required-mark">*</span></legend>
+          <label class="choice-card"><input type="radio" name="pace" value="Медленный" required><span class="choice-card__check"></span><span class="choice-card__copy"><strong>Медленный</strong><small>Без спешки, с остановками</small></span><span class="choice-card__emoji" aria-hidden="true">◌</span></label>
+          <label class="choice-card"><input type="radio" name="pace" value="Исследовательский"><span class="choice-card__check"></span><span class="choice-card__copy"><strong>Исследовательский</strong><small>Люблю истории и детали</small></span><span class="choice-card__emoji" aria-hidden="true">⌕</span></label>
+          <label class="choice-card"><input type="radio" name="pace" value="Бодрый"><span class="choice-card__check"></span><span class="choice-card__copy"><strong>Бодрый</strong><small>Побольше мест за раз</small></span><span class="choice-card__emoji" aria-hidden="true">↗</span></label>
+        </fieldset>
+
+        <fieldset class="interest-fieldset">
+          <legend>Что тебе интересно? <span class="muted-legend">Можно выбрать несколько</span></legend>
+          <div class="interest-grid">
+            <label class="interest-chip"><input type="checkbox" name="interests" value="Архитектура"><span>Архитектура</span></label>
+            <label class="interest-chip"><input type="checkbox" name="interests" value="Природа"><span>Природа</span></label>
+            <label class="interest-chip"><input type="checkbox" name="interests" value="Фотография"><span>Фотография</span></label>
+            <label class="interest-chip"><input type="checkbox" name="interests" value="Истории города"><span>Истории города</span></label>
+            <label class="interest-chip"><input type="checkbox" name="interests" value="Кофейни"><span>Кофейни</span></label>
+            <label class="interest-chip"><input type="checkbox" name="interests" value="Искусство"><span>Искусство</span></label>
+          </div>
+        </fieldset>
+
+        <div class="field field--wide field--about">
+          <label for="about">Пара слов о себе</label>
+          <textarea id="about" name="about" rows="4" maxlength="500" placeholder="Расскажи, что любишь замечать в городе или какой маршрут мечтаешь найти..."></textarea>
+          <small class="character-count"><span id="about-count">0</span> / 500</small>
+        </div>
+
+        <div class="form-divider"></div>
+        <div class="consent-row">
+          <label class="consent-control"><input type="checkbox" name="consent" required><span class="custom-checkbox"></span></label>
+          <span>Я согласен(на) на обработку данных, указанных в этой учебной анкете, и подтверждаю, что ознакомился(лась) с <a href="#privacy-note">правилами клуба</a>. <span class="required-mark">*</span></span>
+        </div>
+        <p class="privacy-note" id="privacy-note">Демо-проект: данные остаются только в локальном хранилище этого браузера. Пароль не сохраняется.</p>
+
+        <div class="form-actions">
+          <button class="button button--primary button--submit" type="submit">Сохранить анкету <span aria-hidden="true">↗</span></button>
+          <button class="button button--reset" type="reset">Очистить форму</button>
+        </div>
+        <p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
+      </form>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-top">
+        <a class="brand brand--footer" href="index.html"><img class="brand__logo" src="assets/logo-light.svg" alt=""><span class="brand__name">тихий<span>маршрут</span></span></a>
+        <p class="footer-motto">Гуляй внимательно.<br>Живи любопытно.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Навигация в подвале">
+        <a href="index.html">Главная</a>
+        <a href="profile.html">Профиль</a>
+        <a href="form.html">Анкета</a>
+      </nav>
+      <div class="footer-bottom"><span>© 2026 Тихий маршрут</span><a href="mailto:hello@quiet-route.example">hello@quiet-route.example</a><a href="profile.html">Мой профиль ↗</a></div>
+    </footer>
+  </div>
+</body>
+</html>
