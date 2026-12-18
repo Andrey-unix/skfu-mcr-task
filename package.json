@@ -1,0 +1,21 @@
+{
+  "name": "my-ip-viewer",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/index.ts --bundle --outfile=dist/index.js --format=esm",
+    "dev": "esbuild src/index.ts --bundle --outfile=dist/index.js --format=esm --watch",
+    "typecheck": "tsc --noEmit",
+    "test:build": "tsc --noEmit false --outDir dist",
+    "test": "npm run test:build && node --test tests/*.test.mjs",
+    "check": "npm run typecheck && npm test && npm run build"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "typescript": "^5.8.3"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
+  }
+}

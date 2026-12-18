@@ -1,0 +1,24 @@
+.spinner {
+  display: inline-flex;
+  width: 30px;
+  height: 30px;
+  align-items: center;
+  justify-content: center;
+}
+
+.spinner__circle {
+  width: 25px;
+  height: 25px;
+  border: 3px solid rgba(215, 243, 106, 0.25);
+  border-top-color: #d7f36a;
+  border-radius: 50%;
+  animation: spinner-rotate 0.75s linear infinite;
+}
+
+@keyframes spinner-rotate {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner__circle { animation-duration: 1.8s; }
+}
