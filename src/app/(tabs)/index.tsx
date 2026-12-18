@@ -1,7 +1,10 @@
-import { useState } from 'react';
+import { useRef, useState, type ComponentRef } from 'react';
 import { Alert, Platform, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import * as ImagePicker from 'expo-image-picker';
+import { Asset, usePermissions } from 'expo-media-library';
+import * as MediaLibraryLegacy from 'expo-media-library/legacy';
+import { captureRef } from 'react-native-view-shot';
 import type { ImageSource } from 'expo-image';
 
 import Button from '@/components/button';
@@ -19,6 +22,23 @@ export default function Index() {
   const [showAppOptions, setShowAppOptions] = useState(false);
   const [isModalVisible, setIsModalVisible] = useState(false);
   const [pickedEmoji, setPickedEmoji] = useState<ImageSource | null>(null);
+  const [isSaving, setIsSaving] = useState(false);
+  const [permissionResponse, requestPermission] = usePermissions({
+    writeOnly: true,
+    granularPermissions: ['photo'],
+  });
+  const imageRef = useRef<ComponentRef<typeof View>>(null);
+
+  const showMessage = (title: string, message: string) => {
+    if (Platform.OS === 'web') {
+      if (typeof window !== 'undefined') {
+        window.alert(`${title}\n\n${message}`);
+      }
+      return;
+    }
+
+    Alert.alert(title, message);
+  };
 
   const pickImageAsync = async () => {
     try {
@@ -35,7 +55,7 @@ export default function Index() {
       }
     } catch (error) {
       console.error('Unable to open image library:', error);
-      Alert.alert('Image picker error', 'Could not open your photo library. Please try again.');
+      showMessage('Image picker error', 'Could not open your photo library. Please try again.');
     }
   };
 
@@ -48,20 +68,75 @@ export default function Index() {
   const onAddSticker = () => setIsModalVisible(true);
   const onModalClose = () => setIsModalVisible(false);
 
-  // Image exporting is intentionally left for EXPO-03 (chapter 7).
   const onSaveImageAsync = async () => {
-    const message = 'Saving the finished image will be added in EXPO-03.';
-    if (Platform.OS === 'web') {
-      console.info(message);
+    if (isSaving) {
       return;
     }
-    Alert.alert('Coming next', message);
+
+    if (!imageRef.current) {
+      showMessage('Unable to save', 'The image is not ready yet. Please try again.');
+      return;
+    }
+
+    setIsSaving(true);
+
+    try {
+      if (Platform.OS === 'web') {
+        const dataUrl = await captureRef(imageRef, {
+          format: 'jpg',
+          quality: 0.95,
+          result: 'data-uri',
+        });
+
+        const link = document.createElement('a');
+        link.href = dataUrl;
+        link.download = 'sticker-smash.jpeg';
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        showMessage('Download started', 'Your StickerSmash image has been downloaded.');
+        return;
+      }
+
+      const permission = permissionResponse?.granted
+        ? permissionResponse
+        : await requestPermission();
+
+      if (!permission.granted) {
+        showMessage(
+          'Permission required',
+          'Allow StickerSmash to save images to your photo library, then try again.',
+        );
+        return;
+      }
+
+      const localUri = await captureRef(imageRef.current, {
+        format: 'jpg',
+        quality: 1,
+        result: 'tmpfile',
+        height: 440,
+      });
+
+      try {
+        await Asset.create(localUri);
+      } catch {
+        await MediaLibraryLegacy.saveToLibraryAsync(localUri);
+      }
+
+      showMessage('Saved!', 'Your StickerSmash image has been saved to your photo library.');
+    } catch (error) {
+      const details = error instanceof Error ? error.message : String(error);
+      console.error('Unable to save StickerSmash image:', error);
+      showMessage('Save failed', `The image could not be saved. ${details}`);
+    } finally {
+      setIsSaving(false);
+    }
   };
 
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.imageContainer}>
-        <View style={styles.imageFrame}>
+        <View ref={imageRef} collapsable={false} style={styles.imageFrame}>
           <ImageViewer imgSource={PlaceholderImage} selectedImage={selectedImage} />
           {pickedEmoji && <EmojiSticker imageSize={40} stickerSource={pickedEmoji} />}
         </View>
@@ -86,7 +161,7 @@ export default function Index() {
                 ios: 'square.and.arrow.down',
                 web: 'download',
               }}
-              label="Save"
+              label={isSaving ? 'Saving…' : 'Save'}
               onPress={onSaveImageAsync}
             />
           </View>

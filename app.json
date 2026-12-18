@@ -15,6 +15,14 @@
           "cameraPermission": false,
           "microphonePermission": false
         }
+      ],
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "Allow StickerSmash to access your photos.",
+          "savePhotosPermission": "Allow StickerSmash to save your finished creations.",
+          "granularPermissions": ["photo"]
+        }
       ]
     ],
     "experiments": {
