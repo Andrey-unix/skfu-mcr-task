@@ -1,0 +1,17 @@
+{
+  "expo": {
+    "name": "IpExpo",
+    "slug": "ip-expo",
+    "scheme": "ipexpo",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "plugins": ["expo-router"],
+    "web": {
+      "bundler": "metro"
+    },
+    "ios": {
+      "supportsTablet": true
+    }
+  }
+}
